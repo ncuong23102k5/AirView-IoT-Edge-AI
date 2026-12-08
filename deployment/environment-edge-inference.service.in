@@ -1,0 +1,26 @@
+# /etc/systemd/system/environment-edge-inference.service
+[Unit]
+Description=AirView Edge AI Hourly PM2.5 Inference
+After=environment-mqtt.service
+ConditionPathExists=__AIRVIEW_DIR__/environment.db
+ConditionPathExists=__AIRVIEW_DIR__/edge_predict_pm25.py
+ConditionPathExists=__AIRVIEW_DIR__/edge_ai_results/RandomForest_B_edge.joblib
+
+[Service]
+Type=oneshot
+
+User=__AIRVIEW_USER__
+Group=__AIRVIEW_GROUP__
+
+WorkingDirectory=__AIRVIEW_DIR__
+
+Environment=PYTHONUNBUFFERED=1
+
+Nice=10
+
+ExecStart=__AIRVIEW_DIR__/.venv/bin/python __AIRVIEW_DIR__/edge_predict_pm25.py
+
+TimeoutStartSec=180
+
+StandardOutput=journal
+StandardError=journal

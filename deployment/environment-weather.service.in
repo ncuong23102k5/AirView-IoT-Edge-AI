@@ -1,0 +1,11 @@
+# /etc/systemd/system/environment-weather.service
+[Unit]
+Description=Environment Weather API Collector
+After=network-online.target
+
+[Service]
+EnvironmentFile=-__AIRVIEW_DIR__/.env
+Type=oneshot
+User=__AIRVIEW_USER__
+WorkingDirectory=__AIRVIEW_DIR__
+ExecStart=__AIRVIEW_DIR__/.venv/bin/python __AIRVIEW_DIR__/weather_service.py

@@ -1,0 +1,12 @@
+# /etc/systemd/system/environment-weather.timer
+[Unit]
+Description=Collect Weather Data Every 15 Minutes
+
+[Timer]
+OnBootSec=1min
+OnCalendar=*:0/15
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

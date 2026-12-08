@@ -1,0 +1,24 @@
+# /etc/systemd/system/environment-dashboard.service
+[Unit]
+Description=Environment Monitoring Dashboard
+After=network-online.target mosquitto.service environment-mqtt.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__AIRVIEW_USER__
+WorkingDirectory=__AIRVIEW_DIR__
+
+ExecStart=__AIRVIEW_DIR__/.venv/bin/gunicorn \
+    --workers 1 \
+    --threads 2 \
+    --bind 0.0.0.0:5000 \
+    app:app
+
+Restart=always
+RestartSec=5
+
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

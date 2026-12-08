@@ -1,0 +1,61 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# SQLite databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Generated data
+*.csv
+edge_ai_results/
+data_quality_results/
+*.log
+*.lock
+
+# Trained models
+*.joblib
+*.pkl
+*.pickle
+
+# Credentials
+.env
+.env.*
+*.env
+*.env.*
+!*.env.example
+!.env.example
+secrets.h
+credentials.json
+*.pem
+*.key
+
+# Backups
+backups/
+experiments/
+*.bak*
+*.zip
+*_stage/
+*_update/
+
+# ESP32 build files
+.pio/
+build/
+*.bin
+*.elf
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated systemd units
+deployment/rendered/

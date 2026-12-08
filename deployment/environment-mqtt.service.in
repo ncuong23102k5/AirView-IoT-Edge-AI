@@ -1,0 +1,17 @@
+# /etc/systemd/system/environment-mqtt.service
+[Unit]
+Description=Environment IoT MQTT Receiver
+After=network.target mosquitto.service
+Requires=mosquitto.service
+
+[Service]
+EnvironmentFile=-__AIRVIEW_DIR__/.env
+Type=simple
+User=__AIRVIEW_USER__
+WorkingDirectory=__AIRVIEW_DIR__
+ExecStart=__AIRVIEW_DIR__/.venv/bin/python __AIRVIEW_DIR__/mqtt_receiver.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
